@@ -123,6 +123,8 @@ static void Run()
         cache.SetValue(null, true);
         enhance.SetValue(null, true);
         var native = trace.ToString();
+        // Exception.StackTrace omits the final newline that StackTrace.ToString() includes.
+        var nativeExceptionTrace = rethrown.StackTrace;
         enhance.SetValue(null, false);
         var enhanced = trace.ToString();
         Check(enhanced.StartsWith(native), "native stacktrace and rethrow formatting preserved");
@@ -143,7 +145,7 @@ static void Run()
         var second = trace.ToString();
         Check(first.StartsWith("[Ref ") && !first.Contains("Duplicate stacktrace"), "first cached trace remains complete");
         Check(second == first && second.Contains(native), "discarded formatting cannot turn a subsequent trace into a bare reference");
-        Check(rethrown.ToString().Contains(native), "exception formatting retains the complete trace after prior formatting");
+        Check(!string.IsNullOrEmpty(nativeExceptionTrace) && rethrown.ToString().Contains(nativeExceptionTrace), "exception formatting retains the complete trace after prior formatting");
         var repeated = Enumerable.Range(0, 32).AsParallel().Select(_ => trace.ToString()).ToArray();
         Check(repeated.All(text => text == first), "concurrent repeated formatting always retains the full trace");
         Verse.Log.ResetMessageCount();

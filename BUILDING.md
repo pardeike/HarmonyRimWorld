@@ -20,6 +20,10 @@ is not at the default macOS Steam path. Set `RIMWORLD_MOD_DIR` to the game's
 physical Mods directory. Quit RimWorld before deployment. The Release build
 updates `HarmonyMod/` and sibling `HarmonyMod.zip` as part of building.
 
+RimWorld 1.7.5036 on macOS loads local mods from `RimWorld.app/Mods`.
+Verify the resolved mod root after launch. A copy in the older outer `Mods`
+directory can leave the game loading Workshop Harmony instead.
+
 Use `--no-deploy` to omit installation. `./scripts/build-offline.sh` builds with
 already downloaded packages. Builds run offline after the explicit public
 package download; missing dependencies fail instead of being downloaded by the
