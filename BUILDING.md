@@ -6,7 +6,14 @@ On Waylith, the wrapper registers that adapter before mod patching. Ordinary run
 The adapter declines unsupported signatures before selection. Installation failures stay loud.
 Runtime calls and same-target rebuilds require serial, non-reentrant host use.
 
-Run `./scripts/build-release.sh`. It downloads the latest official Harmony 3
+Run `env -u RIMWORLD_MOD_DIR ./scripts/build-quiet.sh` for the local Release build
+and all checks. It uses the already downloaded packages and never deploys. Set
+`RIMWORLD_MOD_DIR` to also deploy and create the sibling ZIP. The command prints
+`ok`, or the failed step and the log path.
+It rewrites the tracked `1.7/Assemblies` files, `Source/packages.lock.json` and
+`Release-payload.json`. Restore them, unless you prepare a release.
+
+For a release, run `./scripts/build-release.sh`. It downloads the latest official Harmony 3
 NuGet version, including prereleases, then builds, runs smoke checks, packages
 and installs the mod. No dependency version edits are needed for a new Harmony
 release. The default package version is `3.*-*`; NuGet selects its `net10.0` asset.
