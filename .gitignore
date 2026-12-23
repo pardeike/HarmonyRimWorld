@@ -187,7 +187,6 @@ ClientBin/
 *.publishsettings
 node_modules/
 orleans.codegen.cs
-.DS_Store
 
 # RIA/Silverlight projects
 Generated_Code/
@@ -241,9 +240,18 @@ ModelManifest.xml
 
 # FAKE - F# Make
 .fake/
-# Local build and review outputs
-.build/
-dist/
-.runs/
-.codex/
+
+# macOS
+.DS_Store
+._*
+
+# Python
 __pycache__/
+
+# Local build and tool output
+.build/
+.runs/
+dist/
+
+# Only this repository
+.codex/
